@@ -25,8 +25,9 @@ import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Stateless JWT security: anyone can browse books and log in; managing books needs an ADMIN token;
- * every other /api endpoint needs a valid token.
+ * Stateless JWT security: anyone can browse books, see delivery pricing and log in; managing books and
+ * listing/updating all orders needs an ADMIN token; every other /api endpoint (placing an order, "my orders")
+ * needs a valid token.
  */
 @Configuration
 public class SecurityConfig {
@@ -50,6 +51,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/books", "/api/books/**").permitAll()
                         .requestMatchers("/api/books", "/api/books/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/orders/pricing").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/orders").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/orders/*/status").hasRole("ADMIN")
                         .requestMatchers("/api/**").authenticated()
                         // Home page, error pages, Swagger UI
                         .anyRequest().permitAll())
