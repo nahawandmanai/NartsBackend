@@ -3,6 +3,7 @@
 REST API of **N'arts**, an online shop for coloring books, paid **cash on delivery** in Tunisia.
 The web client lives in [NartsFrontend](https://github.com/nahawandmanai/NartsFrontend).
 
+[![CI](https://github.com/nahawandmanai/NartsBackend/actions/workflows/ci.yml/badge.svg)](https://github.com/nahawandmanai/NartsBackend/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-6DB33F?logo=springboot&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
